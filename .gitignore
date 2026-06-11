@@ -158,7 +158,6 @@ pkg/services/quota/quotaimpl/storage/storage.json
 /devenv/datasources_bulk.yaml
 
 /scripts/build/release_publisher/release_publisher
-*.patch
 !.yarn/patches/*.patch
 
 # Ignoring frontend packages specifics
