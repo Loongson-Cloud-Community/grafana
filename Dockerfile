@@ -8,9 +8,9 @@ ARG JS_SRC=docker.m.daocloud.io/grafana/grafana:13.0.2
 
 # Dependabot cannot update dependencies listed in ARGs
 # By using FROM instructions we can delegate dependency updates to dependabot
-FROM cr.loongnix.cn/library/alpine:3.11.11 AS alpine-base
-#FROM cr.loongnix.cn/library/debian:buster AS ubuntu-base
-FROM cr.loongnix.cn/library/golang:1.26.4-alpine AS go-builder-base
+FROM lcr.loongnix.cn/library/alpine:3.24.0 AS alpine-base
+#FROM lcr.loongnix.cn/library/debian:forky AS ubuntu-base
+FROM lcr.loongnix.cn/library/golang:1.26.4-alpine AS go-builder-base
 
 # Golang build stage
 FROM ${GO_IMAGE} AS go-builder
@@ -24,13 +24,13 @@ RUN if grep -i -q alpine /etc/issue; then \
   apk add --no-cache \
   bash \
   # Install build dependencies
-  make git; \
+  make git patch; \
   fi
 
 WORKDIR /tmp/grafana
 
 COPY . .
-RUN --mount=type=cache,target=/go/pkg/mod \
+RUN target=/go/pkg/mod \
     GOPROXY=https://goproxy.cn go mod download -x
 #RUN GOPROXY=https://goproxy.cn go mod download -x
 
@@ -43,8 +43,8 @@ RUN cd /go/pkg/mod/github.com/grafana/tempo@v1.5.1-0.20251027222923-cbe5f845dc7b
 ENV COMMIT_SHA=${COMMIT_SHA}
 ENV BUILD_BRANCH=${BUILD_BRANCH}
 
-RUN --mount=type=cache,target=/go/pkg/mod \
-    --mount=type=cache,target=/root/.cache/go-build \
+RUN target=/go/pkg/mod \
+    target=/root/.cache/go-build \
     make build-go GO_BUILD_TAGS=${GO_BUILD_TAGS} WIRE_TAGS=${WIRE_TAGS}
 
 RUN mkdir -p data/plugins-bundled

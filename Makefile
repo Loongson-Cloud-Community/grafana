@@ -658,7 +658,7 @@ shellcheck: $(SH_FILES) ## Run checks for shell scripts.
 
 TAG_SUFFIX=$(if $(WIRE_TAGS)!=oss,-$(WIRE_TAGS))
 PLATFORM=linux/loong64
-REPOSITORY=cr.loongnix.cn
+REPOSITORY=lcr.loongnix.cn
 
 # default to a production build for frontend
 #
